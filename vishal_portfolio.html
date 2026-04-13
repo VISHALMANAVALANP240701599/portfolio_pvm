@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P. Vishal Manavalan — Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 64px;
+      border-bottom: 1px solid #1f1f1f;
+      background: #0a0a0a;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nlogo {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    .nlinks {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nlinks a {
+      font-size: 13px;
+      color: #888;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .nlinks a:hover {
+      color: #fff;
+    }
+
+    .nbtn {
+      background: #fff;
+      color: #000;
+      padding: 8px 20px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s;
+    }
+
+    .nbtn:hover {
+      opacity: 0.85;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 6rem 2.5rem 5rem;
+      text-align: center;
+      border-bottom: 1px solid #1f1f1f;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tech-watermark {
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      right: -50%;
+      bottom: -50%;
+      z-index: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-content: center;
+      gap: 3rem 4rem;
+      transform: rotate(-15deg);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .tw-item {
+      color: rgba(255, 255, 255, 0.05);
+      font-family: monospace;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .tw-item:nth-child(5n+1) {
+      font-size: 18px;
+      animation: floatUp 15s ease-in-out infinite alternate;
+    }
+
+    .tw-item:nth-child(5n+2) {
+      font-size: 22px;
+      animation: floatDown 20s ease-in-out infinite alternate;
+      animation-delay: -5s;
+    }
+
+    .tw-item:nth-child(5n+3) {
+      font-size: 14px;
+      animation: floatDiag 25s ease-in-out infinite alternate;
+      animation-delay: -10s;
+    }
+
+    .tw-item:nth-child(5n+4) {
+      font-size: 20px;
+      animation: floatDown 12s ease-in-out infinite alternate;
+      animation-delay: -2s;
+    }
+
+    .tw-item:nth-child(5n) {
+      font-size: 16px;
+      animation: floatUp 18s ease-in-out infinite alternate;
+      animation-delay: -8s;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(30px);
+      }
+
+      100% {
+        transform: translateY(-30px);
+      }
+    }
+
+    @keyframes floatDown {
+      0% {
+        transform: translateY(-30px);
+      }
+
+      100% {
+        transform: translateY(30px);
+      }
+    }
+
+    @keyframes floatDiag {
+      0% {
+        transform: translate(-20px, 20px);
+      }
+
+      100% {
+        transform: translate(20px, -20px);
+      }
+    }
+
+    .avail {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #111;
+      border: 1px solid #2a2a2a;
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 2rem;
+    }
+
+    .avail-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      flex-shrink: 0;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 76px);
+      font-weight: 700;
+      letter-spacing: -3px;
+      line-height: 1.0;
+      margin-bottom: 1.5rem;
+      color: #fff;
+    }
+
+    .hero h1 span {
+      color: #444;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: #666;
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-w {
+      background: #fff;
+      color: #000;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.2s;
+    }
+
+    .btn-w:hover {
+      opacity: 0.85;
+    }
+
+    .btn-d {
+      background: transparent;
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid #333;
+      transition: border-color 0.2s;
+    }
+
+    .btn-d:hover {
+      border-color: #666;
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      overflow: hidden;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #1f1f1f;
+      background: #0d0d0d;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      width: max-content;
+      animation: scroll 20s linear infinite;
+    }
+
+    @keyframes scroll {
+      from {
+        transform: translateX(0)
+      }
+
+      to {
+        transform: translateX(-50%)
+      }
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #555;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #333;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 5rem 2.5rem;
+      border-bottom: 1px solid #1f1f1f;
+    }
+
+    .sec-tag {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 0.75rem;
+    }
+
+    .sec-title {
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      margin-bottom: 2.5rem;
+      color: #fff;
+    }
+
+    /* PROJECTS */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1px;
+      background: #1f1f1f;
+    }
+
+    .proj-card {
+      background: #0a0a0a;
+      padding: 2.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .proj-card:hover {
+      background: #111;
+      transform: scale(1.02);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 10;
+      position: relative;
+    }
+
+    .proj-cat {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .proj-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.5px;
+    }
+
+    .proj-desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .proj-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #fff;
+      text-decoration: none;
+      border-bottom: 1px solid #333;
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+
+    .proj-link:hover {
+      border-color: #fff;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1px;
+      background: #1f1f1f;
+    }
+
+    .skill-card {
+      background: #0a0a0a;
+      padding: 1.75rem;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .skill-card:hover {
+      background: #111;
+    }
+
+    .skill-icon {
+      width: 40px;
+      height: 40px;
+      background: #1a1a1a;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.75rem;
+      font-size: 14px;
+      font-weight: 700;
+      color: #888;
+      border: 1px solid #2a2a2a;
+    }
+
+    .skill-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .skill-level {
+      font-size: 11px;
+      color: #555;
+      margin-top: 4px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    @media(max-width:768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: #111;
+      border-radius: 12px;
+      border: 1px solid #1f1f1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      max-width: 300px;
+    }
+
+    .about-photo svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .about-info h2 {
+      font-size: clamp(22px, 3vw, 36px);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .about-info p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 1.5rem;
+    }
+
+    .about-tag {
+      padding: 6px 14px;
+      border: 1px solid #2a2a2a;
+      border-radius: 20px;
+      font-size: 12px;
+      color: #888;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: #1f1f1f;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .astat {
+      background: #0a0a0a;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .astat-num {
+      font-size: 30px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -1px;
+    }
+
+    .astat-label {
+      font-size: 10px;
+      color: #555;
+      margin-top: 4px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* EXPERIENCE */
+    .exp-card {
+      border: 1px solid #1f1f1f;
+      border-radius: 12px;
+      padding: 2rem;
+      background: #0d0d0d;
+      max-width: 900px;
+      width: 100%;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .exp-card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      border-color: #333;
+    }
+
+    .exp-role {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    .exp-co {
+      font-size: 13px;
+      color: #555;
+      margin: 6px 0 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .exp-desc {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid #1f1f1f;
+      padding: 1.25rem 0;
+      cursor: pointer;
+    }
+
+    .faq-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 500;
+      color: #fff;
+      gap: 1rem;
+    }
+
+    .faq-a {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.7;
+      margin-top: 0.75rem;
+      display: none;
+    }
+
+    .faq-a.open {
+      display: block;
+    }
+
+    .faq-icon {
+      font-size: 22px;
+      color: #555;
+      transition: transform 0.25s;
+      flex-shrink: 0;
+    }
+
+    .faq-icon.open {
+      transform: rotate(45deg);
+      color: #fff;
+    }
+
+    /* CTA */
+    .cta-section {
+      padding: 6rem 2.5rem;
+      text-align: center;
+      background: #0d0d0d;
+      border-bottom: 1px solid #1f1f1f;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(30px, 5vw, 56px);
+      font-weight: 700;
+      letter-spacing: -2px;
+      color: #fff;
+      margin-bottom: 1rem;
+      line-height: 1.1;
+    }
+
+    .cta-section p {
+      font-size: 15px;
+      color: #666;
+      margin-bottom: 2rem;
+    }
+
+    /* CONTACT */
+    .contact-section {
+      padding: 4rem;
+      background: linear-gradient(135deg, #000, #021a12);
+      border-radius: 20px;
+      border: 1px solid #1f1f1f;
+      color: #fff;
+    }
+
+    .contact-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-left h1 {
+      font-size: 50px;
+      margin: 1rem 0;
+    }
+
+    .tag {
+      color: #22c55e;
+      font-size: 14px;
+    }
+
+    .desc {
+      color: #aaa;
+      max-width: 400px;
+    }
+
+    .start-btn {
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 10px;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2rem;
+      border-radius: 20px;
+      border: 1px solid #333;
+      backdrop-filter: blur(10px);
+      min-width: 250px;
+    }
+
+    .status {
+      margin-top: 10px;
+      color: #22c55e;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #22c55e;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 5px;
+    }
+
+    .location-box {
+      margin-top: 2rem;
+      padding: 2rem;
+      border: 1px solid #333;
+      border-radius: 15px;
+    }
+
+    .footer {
+      margin-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      border-top: 1px solid #222;
+      padding-top: 1rem;
+    }
+
+    .footer .right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer a {
+      color: #888;
+      text-decoration: none;
+    }
+
+    .icons {
+      display: flex;
+      gap: 12px;
+    }
+
+    .icons a {
+      color: #888;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .icons a:hover {
+      color: #fff;
+      transform: scale(1.2);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid #1f1f1f;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-l,
+    .footer-r {
+      font-size: 13px;
+      color: #555;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: #0d0d0d;
+      border: 1px solid #1f1f1f;
+      border-radius: 12px;
+      padding: 2.5rem;
+      width: 90%;
+      max-width: 600px;
+      transform: translateY(20px);
+      transition: transform 0.3s;
+      position: relative;
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: transparent;
+      border: none;
+      color: #666;
+      font-size: 24px;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+    }
+
+    .modal-cat {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    .modal-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
+    }
+
+    .modal-desc {
+      font-size: 15px;
+      color: #888;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .modal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: #000;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .modal-link:hover {
+      opacity: 0.85;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:600px) {
+      nav {
+        padding: 0 1.25rem;
+      }
+
+      .nlinks {
+        display: none;
+      }
+
+      section {
+        padding: 3.5rem 1.25rem;
+      }
+
+      .hero {
+        padding: 4rem 1.25rem 3rem;
+      }
+
+      .cta-section {
+        padding: 4rem 1.25rem;
+      }
+
+      footer {
+        padding: 1.5rem 1.25rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="nlogo">PVM</div>
+    <div class="nlinks">
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="#pricing">Pricing</a>
+    </div>
+    <button class="nbtn" onclick="openContactModal()">Contact Me</button>
+  </nav>
+
+  <div class="hero">
+    <div class="tech-watermark">
+      <span class="tw-item">HTML5</span>
+      <span class="tw-item">CSS3</span>
+      <span class="tw-item">JavaScript</span>
+      <span class="tw-item">Python</span>
+      <span class="tw-item">SQLite</span>
+      <span class="tw-item">Angular</span>
+      <span class="tw-item">REST API</span>
+      <span class="tw-item">Full Stack</span>
+      <span class="tw-item">Git</span>
+      <span class="tw-item">VS Code</span>
+      <span class="tw-item">HTML5</span>
+      <span class="tw-item">CSS3</span>
+      <span class="tw-item">JavaScript</span>
+      <span class="tw-item">Python</span>
+      <span class="tw-item">SQLite</span>
+      <span class="tw-item">Angular</span>
+      <span class="tw-item">REST API</span>
+      <span class="tw-item">Full Stack</span>
+      <span class="tw-item">Git</span>
+      <span class="tw-item">VS Code</span>
+      <span class="tw-item">HTML5</span>
+      <span class="tw-item">CSS3</span>
+      <span class="tw-item">JavaScript</span>
+      <span class="tw-item">Python</span>
+      <span class="tw-item">SQLite</span>
+      <span class="tw-item">Angular</span>
+      <span class="tw-item">REST API</span>
+      <span class="tw-item">Full Stack</span>
+      <span class="tw-item">Git</span>
+      <span class="tw-item">VS Code</span>
+      <span class="tw-item">HTML5</span>
+      <span class="tw-item">CSS3</span>
+      <span class="tw-item">JavaScript</span>
+      <span class="tw-item">Python</span>
+      <span class="tw-item">SQLite</span>
+      <span class="tw-item">Angular</span>
+      <span class="tw-item">REST API</span>
+      <span class="tw-item">Full Stack</span>
+      <span class="tw-item">Git</span>
+      <span class="tw-item">VS Code</span>
+      <span class="tw-item">HTML5</span>
+      <span class="tw-item">CSS3</span>
+      <span class="tw-item">JavaScript</span>
+      <span class="tw-item">Python</span>
+      <span class="tw-item">SQLite</span>
+      <span class="tw-item">Angular</span>
+      <span class="tw-item">REST API</span>
+      <span class="tw-item">Full Stack</span>
+      <span class="tw-item">Git</span>
+      <span class="tw-item">VS Code</span>
+      <span class="tw-item">HTML5</span>
+      <span class="tw-item">CSS3</span>
+      <span class="tw-item">JavaScript</span>
+      <span class="tw-item">Python</span>
+      <span class="tw-item">SQLite</span>
+      <span class="tw-item">Angular</span>
+      <span class="tw-item">REST API</span>
+      <span class="tw-item">Full Stack</span>
+      <span class="tw-item">Git</span>
+      <span class="tw-item">VS Code</span>
+    </div>
+    <div class="hero-content">
+      <div class="avail">
+        <div class="avail-dot"></div>Available for new projects
+      </div>
+      <h1>I build websites<br><span>that make an impact.</span></h1>
+      <p>Full-stack web developer crafting responsive, dynamic, and high-performance web applications. Based in India.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-w" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View My
+          Work</button>
+        <button class="btn-d" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get In
+          Touch</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="marquee-dot"></span>HTML5</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>CSS3</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>JavaScript</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Python</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>SQLite</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Angular</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Full Stack</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Responsive Design</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>REST APIs</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Swagger</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>HTML5</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>CSS3</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>JavaScript</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Python</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>SQLite</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Angular</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Full Stack</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Responsive Design</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>REST APIs</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Swagger</span>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="sec-tag">Selected Work</div>
+    <div class="sec-title">Projects.</div>
+    <div class="proj-grid">
+      <div class="proj-card" style="cursor:pointer;"
+        onclick="openProjModal('Full Stack · Job Portal', 'Jobly', 'A modern job portal platform with multilingual support, QR resume sharing, and intelligent job matching to enhance the hiring and job-seeking experience.', 'https://github.com/VISHALMANAVALANP240701599/JOBLY-PROJECT')">
+        <div class="proj-cat">Full Stack · Job Portal</div>
+        <div class="proj-title">Jobly</div>
+        <div class="proj-desc">A modern job portal platform with multilingual support, QR resume sharing, and
+          intelligent job matching to enhance the hiring and job-seeking experience.</div>
+        <a class="proj-link" href="https://github.com/VISHALMANAVALANP240701599/JOBLY-PROJECT" target="_blank"
+          onclick="event.stopPropagation()">View on GitHub →</a>
+      </div>
+      <div class="proj-card" style="cursor:pointer;"
+        onclick="openProjModal('Angular · API Integration', 'Employee Details Management System', 'A centralized system built with Angular and Swagger APIs for real-time employee data management across domains with secure admin-controlled data flow.', 'https://github.com/VISHALMANAVALANP240701599')">
+        <div class="proj-cat">Angular · API Integration</div>
+        <div class="proj-title">Employee Details Management System</div>
+        <div class="proj-desc">A centralized system built with Angular and Swagger APIs for real-time employee data
+          management across domains with secure admin-controlled data flow.</div>
+        <a class="proj-link" href="https://github.com/VISHALMANAVALANP240701599" target="_blank"
+          onclick="event.stopPropagation()"></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-tag">Tech Stack</div>
+    <div class="sec-title">Skills.</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">H5</div>
+        <div class="skill-name">HTML5</div>
+        <div class="skill-level">Markup</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">CSS</div>
+        <div class="skill-name">CSS3</div>
+        <div class="skill-level">Styling</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">JS</div>
+        <div class="skill-name">JavaScript</div>
+        <div class="skill-level">Frontend</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">Py</div>
+        <div class="skill-name">Python</div>
+        <div class="skill-level">Backend</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">DB</div>
+        <div class="skill-name">SQLite</div>
+        <div class="skill-level">Database</div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">Ng</div>
+        <div class="skill-name">Angular</div>
+        <div class="skill-level">Framework</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec-tag">Who I Am</div>
+    <div class="sec-title">About.</div>
+    <div class="about-grid">
+      <div>
+        <div class="about-photo">
+          <img src="./myphoto.jpeg" style="width:100%;height:100%;object-fit:cover;border-radius:12px;" />
+
+
+
+          <path d="M138 158 Q150 170 162 158" stroke="#555" stroke-width="2.5" stroke-linecap="round" fill="none" />
+          <path d="M55 375 Q55 260 150 260 Q245 260 245 375" fill="#1a1a1a" />
+          <text x="150" y="392" text-anchor="middle" fill="#333" font-size="11" font-family="Inter,sans-serif"></text>
+          </svg>
+        </div>
+      </div>
+      <div class="about-info">
+        <h2>One developer.<br>Clear vision.</h2>
+        <p>I'm Vishal Manavalan — a well-trained web developer with hands-on experience building responsive and dynamic
+          web
+          applications. I work efficiently, with quality, and deliver results that make an impact.</p>
+        <p>Currently pursuing B.E / B.Tech in Computer Science while actively developing real-world projects that solve
+          genuine problems.</p>
+        <div class="about-tags">
+          <span class="about-tag">Web Development</span>
+          <span class="about-tag">Full Stack</span>
+          <span class="about-tag">UI/UX</span>
+          <span class="about-tag">API Integration</span>
+        </div>
+        <div class="about-stats">
+          <div class="astat">
+            <div class="astat-num" id="c1">0</div>
+            <div class="astat-label">Projects Built</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num" id="c2">0</div>
+            <div class="astat-label">Technologies</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num" id="c3">0%</div>
+            <div class="astat-label">Satisfaction</div>
+          </div>
+          <div class="astat">
+            <div class="astat-num" id="c4">0</div>
+            <div class="astat-label">GitHub Repos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-tag">My Journey</div>
+    <div class="sec-title">Experience.</div>
+    <div style="display: flex; flex-direction: column; gap: 1.5rem; max-width: 900px; margin: 0 auto; width: 100%;">
+
+      <div class="exp-card" onclick="toggleExp(this)">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Web Developer</div>
+            <div class="exp-co">Academic &amp; Hands-on Projects</div>
+          </div>
+          <div class="exp-arrow">▼</div>
+        </div>
+        <div class="exp-desc">Developing real-world web applications while continuing academic learning. Gained hands-on
+          experience building responsive, dynamic web applications using modern technologies and frameworks including
+          Angular, Python, and REST API integration.</div>
+        <div style="display:flex; justify-content:flex-end; margin-top:1.5rem;">
+
+        </div>
+      </div>
+
+      <div class="exp-card" onclick="toggleExp(this)">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">AI/ML Intern</div>
+            <div class="exp-co">InternPe · Dec 2025 – Jan 2026</div>
+          </div>
+          <div class="exp-arrow">▼</div>
+        </div>
+        <div class="exp-desc">
+          Developed a <b>Student Performance Prediction</b> model using Python, Pandas, and Scikit-learn. Implemented
+          Linear Regression and Random Forest algorithms to analyze real-world data and improve prediction accuracy,
+          gaining hands-on experience in the complete machine learning workflow.
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-top:1.5rem;">
+          <a href="./interpe.pdf" target="_blank"
+            style="display:inline-block; padding:6px 16px; font-size:11px; font-weight:700; color:#fff; background:#111; border:1px solid #333; border-radius:6px; text-decoration:none; transition:0.2s; letter-spacing:1px;"
+            onmouseover="this.style.background='#222'" onmouseout="this.style.background='#111'"
+            onclick="event.stopPropagation()">VIEW</a>
+        </div>
+      </div>
+
+      <div class="exp-card" onclick="toggleExp(this)">
+        <div class="exp-top">
+          <div>
+            <div class="exp-role">Web Development Intern</div>
+            <div class="exp-co">Arise Investments & Capital Pvt. Ltd. · Dec 2025 – Jan 2026</div>
+          </div>
+          <div class="exp-arrow">▼</div>
+        </div>
+        <div class="exp-desc">
+          Developed an <b>Employee Data Management Portal</b> using Angular, HTML, CSS, and Swagger APIs. Built a
+          responsive front-end with real-time data integration, creating a centralized system for efficient employee
+          data management while gaining hands-on experience in scalable web application development.
+        </div>
+        <div style="display:flex; justify-content:flex-end; margin-top:1.5rem;">
+          <a href="./arise.pdf" target="_blank"
+            style="display:inline-block; padding:6px 16px; font-size:11px; font-weight:700; color:#fff; background:#111; border:1px solid #333; border-radius:6px; text-decoration:none; transition:0.2s; letter-spacing:1px;"
+            onmouseover="this.style.background='#222'" onmouseout="this.style.background='#111'"
+            onclick="event.stopPropagation()">VIEW</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-tag">Common Questions</div>
+    <div class="sec-title">FAQ.</div>
+    <div id="faq-list">
+      <div class="faq-item" onclick="toggleFaq(0)">
+        <div class="faq-q">What technologies do you work with? <span class="faq-icon" id="fi0">+</span></div>
+        <div class="faq-a" id="fa0">I primarily work with HTML, CSS, JavaScript, Python, SQLite, and Angular. I build
+          full-stack applications and integrate REST APIs for seamless data flow.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(1)">
+        <div class="faq-q">Are you available for freelance projects? <span class="faq-icon" id="fi1">+</span></div>
+        <div class="faq-a" id="fa1">Yes! I am currently available for freelance and contract web development projects.
+          Feel free to reach out via the contact section and I'll respond within 24 hours.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(2)">
+        <div class="faq-q">Do you build mobile-responsive websites? <span class="faq-icon" id="fi2">+</span></div>
+        <div class="faq-a" id="fa2">Absolutely. Every project I build is fully optimized for desktop, tablet, and mobile
+          devices. Responsive design is a non-negotiable part of my workflow.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(3)">
+        <div class="faq-q">Can you integrate APIs into a project? <span class="faq-icon" id="fi3">+</span></div>
+        <div class="faq-a" id="fa3">Yes. I have hands-on experience integrating REST APIs via Swagger and building
+          systems where data flows securely across domains with admin-controlled access.</div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(4)">
+        <div class="faq-q">How can I contact you? <span class="faq-icon" id="fi4">+</span></div>
+        <div class="faq-a" id="fa4">You can reach me at vishalmanavalanp@gmail.com or connect on LinkedIn. I'm also
+          active on GitHub where you can explore all my projects.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-section">
+    <h2>Ready for your<br>project?</h2>
+    <p>Let's build something great together. Send a message and get a response within 24 hours.</p>
+    <button class="btn-w" onclick="window.open('https://forms.gle/THVBwrC7NMBb9vPW6', '_blank')">Start a
+      Project</button>
+  </div>
+
+  <section id="pricing">
+    <div class="sec-tag">Plans</div>
+    <div class="sec-title">Pricing.</div>
+    <div class="pricing-grid" style="display: flex; gap: 2rem; flex-wrap: wrap; justify-content: center;">
+
+      <div class="price-card"
+        style="background:#111;padding:2rem;border:1px solid #1f1f1f;border-radius:12px;flex:1;min-width:250px;text-align:center;">
+        <h3 style="color:#fff;">Basic</h3>
+        <p class="price" style="font-size:2rem;color:#22c55e;">₹999</p>
+        <ul style="list-style:none;padding:0;color:#888;line-height:1.6;">
+          <li>1 Page Website</li>
+          <li>Responsive Design</li>
+          <li>Basic UI</li>
+        </ul>
+        <button class="btn-w" style="margin-top:1rem;"
+          onclick="window.open('https://forms.gle/THVBwrC7NMBb9vPW6', '_blank')">Choose Plan</button>
+      </div>
+
+      <div class="price-card highlight"
+        style="background:#222;padding:2rem;border:1px solid #1f1f1f;border-radius:12px;flex:1;min-width:250px;text-align:center;">
+        <h3 style="color:#fff;">Standard</h3>
+        <p class="price" style="font-size:2rem;color:#22c55e;">₹2999</p>
+        <ul style="list-style:none;padding:0;color:#888;line-height:1.6;">
+          <li>3-5 Pages</li>
+          <li>Modern UI/UX</li>
+          <li>API Integration</li>
+        </ul>
+        <button class="btn-w" style="margin-top:1rem;"
+          onclick="window.open('https://forms.gle/THVBwrC7NMBb9vPW6', '_blank')">Choose Plan</button>
+      </div>
+
+      <div class="price-card"
+        style="background:#111;padding:2rem;border:1px solid #1f1f1f;border-radius:12px;flex:1;min-width:250px;text-align:center;">
+        <h3 style="color:#fff;">Premium</h3>
+        <p class="price" style="font-size:2rem;color:#22c55e;">₹4999</p>
+        <ul style="list-style:none;padding:0;color:#888;line-height:1.6;">
+          <li>Full Custom Website</li>
+          <li>Advanced Features</li>
+          <li>Ongoing Support</li>
+        </ul>
+        <button class="btn-w" style="margin-top:1rem;"
+          onclick="window.open('https://forms.gle/THVBwrC7NMBb9vPW6', '_blank')">Choose Plan</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="contact-container">
+
+      <!-- LEFT -->
+      <div class="contact-left">
+        <p class="tag">Get in touch</p>
+        <h1>Ready for your<br>project?</h1>
+        <p class="desc">
+          Let's get started together. Send me a request and receive a response within 12 hours.
+        </p>
+        <button class="start-btn" onclick="window.open('https://forms.gle/THVBwrC7NMBb9vPW6', '_blank')">✨ START
+          PROJECT</button>
+      </div>
+
+      <!-- RIGHT CARD -->
+      <div class="contact-card">
+        <h2>P.Vishal Manavalan</h2>
+        <p>Web Design & Software Development</p>
+        <div class="status">
+          <span class="dot"></span> Available for new projects
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LOCATION -->
+    <div class="location-box">
+      <p class="tag">Our Location</p>
+      <p>Arakkonam</p>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="left">PVM © 2026</div>
+
+      <div class="right">
+        <a href="#">Services</a>
+        <a href="#">About</a>
+        <a href="#">Portfolio</a>
+        <a href="#">Contact</a>
+
+        <!-- SOCIAL ICONS -->
+        <div class="icons">
+          <a href="https://www.linkedin.com/in/vishal-manavalan-p-6149b5333?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+            target="_blank"><i class="fab fa-linkedin"></i></a>
+          <a href="https://www.threads.com/@__mr.v_______" target="_blank"><i class="fab fa-threads"></i></a>
+          <a href="https://www.instagram.com/__mr.v_______?igsh=eHlnMzF1cDY3cXAw" target="_blank"><i
+              class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="footer-l">© 2025 P. Vishal Manavalan</div>
+    <div class="footer-r">Web Developer · Student</div>
+  </footer>
+
+  <!-- PROJECT MODAL -->
+  <div class="modal-overlay" id="projModal" onclick="closeProjModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeProjModal()">×</button>
+      <div class="modal-cat" id="mCat">Category</div>
+      <div class="modal-title" id="mTitle">Project Title</div>
+      <div class="modal-desc" id="mDesc">Description...</div>
+      <a class="modal-link" id="mLink" href="#" target="_blank">View on GitHub →</a>
+    </div>
+  </div>
+
+  <!-- CONTACT MODAL -->
+  <div class="modal-overlay" id="contactModal" onclick="closeContactModal()">
+    <div class="modal-content" onclick="event.stopPropagation()"
+      style="text-align: center; max-width: 400px; padding: 3rem 2rem;">
+      <button class="modal-close" onclick="closeContactModal()">×</button>
+      <div style="font-size: 40px; margin-bottom: 1rem;">📞</div>
+      <h3 style="color:#fff; font-size:24px; font-weight:700; margin-bottom:1rem; letter-spacing:-0.5px;">For any
+        enquires</h3>
+      <p style="color:#888; font-size:16px;">Contact : <a href="tel:+917200422617"
+          style="color:#22c55e; text-decoration:none; font-weight:600;">+91 7200422617</a></p>
+    </div>
+  </div>
+
+  <script>
+    function openContactModal() {
+      document.getElementById('contactModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeContactModal() {
+      document.getElementById('contactModal').classList.remove('active');
+      document.body.style.overflow = '';
+    } function openProjModal(cat, title, desc, link) {
+      document.getElementById('mCat').innerText = cat;
+      document.getElementById('mTitle').innerText = title;
+      document.getElementById('mDesc').innerText = desc;
+      document.getElementById('mLink').href = link;
+      document.getElementById('projModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjModal() {
+      document.getElementById('projModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function toggleFaq(i) {
+      const a = document.getElementById('fa' + i);
+      const ic = document.getElementById('fi' + i);
+      const isOpen = a.classList.contains('open');
+      document.querySelectorAll('.faq-a').forEach(el => el.classList.remove('open'));
+      document.querySelectorAll('.faq-icon').forEach(el => el.classList.remove('open'));
+      if (!isOpen) { a.classList.add('open'); ic.classList.add('open'); }
+    }
+
+    function animCount(id, target, suffix, dur) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      let start = 0;
+      const steps = 60;
+      const inc = target / steps;
+      const t = setInterval(() => {
+        start += inc;
+        if (start >= target) { start = target; clearInterval(t); }
+        el.textContent = Math.round(start) + (suffix || '');
+      }, dur / steps);
+    }
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animCount('c1', 2, '', 1200);
+          animCount('c2', 6, '', 1200);
+          animCount('c3', 100, '%', 1500);
+          animCount('c4', 10, '', 1200);
+          obs.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const aboutSec = document.getElementById('about');
+    if (aboutSec) obs.observe(aboutSec);
+  </script>
+</body>
+
+</html>
